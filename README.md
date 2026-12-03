@@ -64,6 +64,15 @@ npm run assets   # rigenera immagine social (con `npm run dev` attivo)
 Il sito è **100% statico**: basta caricare `index.html` + `assets/` su qualsiasi hosting
 (Netlify, Vercel, Cloudflare Pages, OVH, Combell…). `src/`, `scripts/` e `node_modules/` non servono in produzione.
 
+### Deploy su Vercel
+
+Già configurato in `vercel.json`: nessuna installazione npm, il build (`node scripts/dist.mjs`) copia solo
+`index.html` + `assets/` in `dist/`, cache lunga su font/chunk e header di sicurezza.
+In Vercel: *Import Project* → questo repo → Framework Preset **Other** → nessun'altra impostazione.
+Dopo ogni modifica a `src/js/`, eseguire `npm run build` e committare anche `assets/js/`.
+
+> Il repository GitHub deve essere in formato SHA-1 (quello predefinito): Vercel non riesce a clonare i repository SHA-256.
+
 ## Scelte tecniche
 
 - **Hero 3D**: un solo `InstancedMesh` (1 draw call). I blocchi si assemblano dal basso verso l'alto come un cantiere:
