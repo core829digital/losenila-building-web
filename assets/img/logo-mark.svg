@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" role="img" aria-label="Losenila Building">
+  <defs>
+    <linearGradient id="lb-brick" x1="22" y1="9" x2="33" y2="20" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F59A63"/><stop offset="1" stop-color="#D9572A"/>
+    </linearGradient>
+  </defs>
+  <path d="M7 6.5A1.5 1.5 0 0 1 8.5 5h5A1.5 1.5 0 0 1 15 6.5V25h17.5a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5h-24A1.5 1.5 0 0 1 7 31.5v-25Z" fill="#EDEAE4"/>
+  <rect x="19" y="13" width="9" height="8" rx="1.5" fill="url(#lb-brick)"/>
+  <rect x="29.5" y="8" width="4.5" height="4.5" rx="1" fill="#EDEAE4" fill-opacity=".28"/>
+</svg>
