@@ -6,7 +6,7 @@ import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CONFIG } from './config.js';
-import { initI18n, onLangChange, t } from './i18n.js';
+import { getLang, initI18n, onLangChange, t } from './i18n.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -450,6 +450,88 @@ function initFaq() {
 }
 
 /* ------------------------------------------------------------------ */
+/* Configurateur de châssis (OneSpec)                                   */
+/* ------------------------------------------------------------------ */
+/**
+ * Widget tiers : le script n'est injecté qu'à l'approche de la section
+ * (performance + aucune requête externe pour qui n'y arrive pas).
+ * Changement de langue → le widget est remonté dans la nouvelle langue.
+ * Sans signal « ready » après 12 s (domaine non autorisé, bloqueur…) → lien de secours.
+ */
+function initConfigurator() {
+  const frame = $('[data-configurator]');
+  const slot = $('[data-configurator-slot]');
+  const link = $('[data-configurator-link]');
+  if (!frame || !slot || !CONFIG.onespec?.id) return;
+
+  const { src, id } = CONFIG.onespec;
+  const directUrl = (lang) => `${new URL(src).origin}/w/${id}?lang=${lang}&theme=dark`;
+  let mountedLang = null;
+  let timeout = 0;
+
+  const setState = (state) => {
+    frame.dataset.state = state; // loading | ready | blocked
+  };
+
+  const mount = () => {
+    const lang = getLang();
+    link.href = directUrl(lang);
+    if (mountedLang === lang) return;
+    mountedLang = lang;
+
+    // Évite le saut de page pendant le remplacement du widget
+    if (slot.offsetHeight) slot.style.minHeight = `${slot.offsetHeight}px`;
+    slot.replaceChildren();
+    $$('script[data-onespec]').forEach((el) => el.remove());
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = src;
+    Object.assign(script.dataset, {
+      onespec: id,
+      lang,
+      theme: 'dark',
+      accent: '#e2703a',
+      mode: 'guided',
+      minHeight: '640',
+      target: '[data-configurator-slot]',
+      title: t('config.frameTitle'),
+    });
+    script.addEventListener('error', () => setState('blocked'));
+    frame.appendChild(script);
+
+    setState('loading');
+    clearTimeout(timeout);
+    timeout = setTimeout(() => frame.dataset.state === 'loading' && setState('blocked'), 12000);
+  };
+
+  window.addEventListener('onespec:ready', () => {
+    clearTimeout(timeout);
+    setState('ready');
+    slot.style.minHeight = '';
+  });
+
+  // L'iframe adapte sa hauteur au contenu → recalcul des déclencheurs de scroll
+  let rt = 0;
+  new ResizeObserver(() => {
+    clearTimeout(rt);
+    rt = setTimeout(() => ScrollTrigger.refresh(), 150);
+  }).observe(slot);
+
+  const io = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      mount();
+      onLangChange(mount);
+    },
+    { rootMargin: '800px 0px' },
+  );
+  io.observe(frame);
+  onLangChange((lang) => (link.href = directUrl(lang)));
+}
+
+/* ------------------------------------------------------------------ */
 /* Formulaire de devis                                                  */
 /* ------------------------------------------------------------------ */
 function initForm() {
@@ -543,6 +625,7 @@ function boot() {
   initMagnetic();
   initFaq();
   initForm();
+  initConfigurator();
 
   onLangChange(() => {
     animateHero();

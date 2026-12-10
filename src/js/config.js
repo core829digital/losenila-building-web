@@ -16,4 +16,12 @@ export const CONFIG = {
    * Vide → le formulaire ouvre le client e-mail avec la demande pré-remplie.
    */
   formEndpoint: '',
+  /**
+   * Configurateur de châssis OneSpec (section #menuiserie).
+   * Le domaine du site doit figurer dans « Sites autorisés » du configurateur OneSpec.
+   */
+  onespec: {
+    src: 'https://platform.onespec.eu/embed.js',
+    id: 'DcF2iu4oae',
+  },
 };

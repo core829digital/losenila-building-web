@@ -172,6 +172,7 @@
           <li data-i18n="trade.1">Maçonnerie</li>
           <li data-i18n="trade.2">Restauration de façades</li>
           <li data-i18n="trade.3">Isolation</li>
+          <li data-i18n="trade.11">Châssis &amp; menuiserie</li>
           <li data-i18n="trade.4">Électricité</li>
           <li data-i18n="trade.5">Sanitaire</li>
           <li data-i18n="trade.6">Plafonnage &amp; peinture</li>
@@ -308,6 +309,48 @@
       </div>
     </section>
 
+    <!-- ============================== MENUISERIE — configurateur OneSpec ============================== -->
+    <!--
+      Widget tiers chargé à la demande (src/js/main.js → initConfigurator, ID dans src/js/config.js).
+      Le configurateur ne s'affiche que sur les domaines listés dans « Sites autorisés » de OneSpec.
+    -->
+    <section class="section configurator" id="menuiserie" aria-labelledby="config-title">
+      <div class="container">
+        <header class="section__head section__head--split">
+          <div>
+            <p class="eyebrow" data-reveal><span class="eyebrow__num">02</span><span data-i18n="config.eyebrow">Châssis &amp; menuiserie</span></p>
+            <h2 class="section__title" id="config-title" data-reveal data-i18n="config.title">Configurez vos châssis <em>en quelques clics.</em></h2>
+          </div>
+          <div class="configurator__aside" data-reveal>
+            <p class="section__lead" data-i18n="config.lead">Fenêtres et portes sur mesure : choisissez le modèle, les dimensions et les finitions, puis envoyez votre demande. Nous revenons vers vous avec une offre personnalisée.</p>
+            <ul class="configurator__points">
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg><span data-i18n="config.point1">Configuration guidée, étape par étape</span></li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg><span data-i18n="config.point2">Aperçu de votre châssis en temps réel</span></li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg><span data-i18n="config.point3">Demande gratuite et sans engagement</span></li>
+            </ul>
+          </div>
+        </header>
+
+        <div class="configurator__frame" data-configurator>
+          <div class="configurator__bar" aria-hidden="true">
+            <span class="mock__dot"></span>
+            <span data-i18n="config.bar">Configurateur de châssis</span>
+            <span class="mock__chip" data-i18n="config.live">En ligne</span>
+          </div>
+          <div class="configurator__slot" data-configurator-slot></div>
+          <div class="configurator__state" data-configurator-state role="status" aria-live="polite">
+            <span class="configurator__spinner" aria-hidden="true"></span>
+            <span class="configurator__msg" data-i18n="config.loading">Chargement du configurateur…</span>
+            <span class="configurator__msg configurator__msg--error" data-i18n="config.blocked">Le configurateur ne peut pas s’afficher ici.</span>
+            <a class="btn btn--ghost btn--sm configurator__open" data-configurator-link href="https://platform.onespec.eu/w/DcF2iu4oae?lang=fr&amp;theme=dark" target="_blank" rel="noopener">
+              <span data-i18n="config.open">Ouvrir dans un nouvel onglet</span>
+              <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" /></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============================== ENGAGEMENTS ============================== -->
     <section class="section section--tight" aria-labelledby="pillars-title">
       <div class="container">
@@ -341,7 +384,7 @@
     <section class="section" id="methode" aria-labelledby="method-title">
       <div class="container method">
         <header class="method__head">
-          <p class="eyebrow" data-reveal><span class="eyebrow__num">02</span><span data-i18n="method.eyebrow">Méthode</span></p>
+          <p class="eyebrow" data-reveal><span class="eyebrow__num">03</span><span data-i18n="method.eyebrow">Méthode</span></p>
           <h2 class="section__title" id="method-title" data-reveal data-i18n="method.title">De la visite à la <em>remise des clés.</em></h2>
           <p class="section__lead" data-reveal data-i18n="method.lead">Un processus simple et rigoureux, pensé pour que vous gardiez le contrôle à chaque étape.</p>
           <a class="btn btn--ghost" href="#contact" data-reveal data-i18n="cta.visit">Planifier une visite</a>
@@ -390,7 +433,7 @@
       <div class="container">
         <header class="section__head section__head--split">
           <div>
-            <p class="eyebrow" data-reveal><span class="eyebrow__num">03</span><span data-i18n="reviews.eyebrow">Avis clients</span></p>
+            <p class="eyebrow" data-reveal><span class="eyebrow__num">04</span><span data-i18n="reviews.eyebrow">Avis clients</span></p>
             <h2 class="section__title" id="reviews-title" data-reveal data-i18n="reviews.title">Ils nous ont confié <em>leur maison.</em></h2>
           </div>
           <div class="reviews__aside" data-reveal>
@@ -471,7 +514,7 @@
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="container faq">
         <header class="faq__head">
-          <p class="eyebrow" data-reveal><span class="eyebrow__num">04</span><span data-i18n="faq.eyebrow">FAQ</span></p>
+          <p class="eyebrow" data-reveal><span class="eyebrow__num">05</span><span data-i18n="faq.eyebrow">FAQ</span></p>
           <h2 class="section__title" id="faq-title" data-reveal data-i18n="faq.title">Questions <em>fréquentes.</em></h2>
           <p class="section__lead" data-reveal data-i18n="faq.lead">Vous ne trouvez pas votre réponse ? Écrivez-nous, nous répondons à chaque demande.</p>
         </header>
@@ -504,7 +547,7 @@
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="container contact__grid">
         <div class="contact__info">
-          <p class="eyebrow" data-reveal><span class="eyebrow__num">05</span><span data-i18n="contact.eyebrow">Contact</span></p>
+          <p class="eyebrow" data-reveal><span class="eyebrow__num">06</span><span data-i18n="contact.eyebrow">Contact</span></p>
           <h2 class="section__title" id="contact-title" data-reveal data-i18n="contact.title">Parlons de <em>votre projet.</em></h2>
           <p class="section__lead" data-reveal data-i18n="contact.lead">Décrivez-nous vos travaux en quelques lignes : nous vous recontactons pour convenir d'une visite gratuite.</p>
 
@@ -598,6 +641,7 @@
           <a href="#services" data-i18n="svc.2.title">Façades &amp; maçonnerie</a>
           <a href="#services" data-i18n="svc.3.title">Isolation &amp; énergie</a>
           <a href="#services" data-i18n="svc.4.title">Électricité &amp; sanitaire</a>
+          <a href="#menuiserie" data-i18n="config.eyebrow">Châssis &amp; menuiserie</a>
         </nav>
         <nav class="footer__col" aria-label="Entreprise" data-i18n-attr="aria-label:footer.company">
           <h3 data-i18n="footer.company">Entreprise</h3>

@@ -32,7 +32,14 @@ orari e recensioni reali **non sono stati recuperati** → vedi checklist sotto.
    (le immagini OG devono avere URL assoluto per Facebook/WhatsApp).
 6. **Privacy / cookie**: aggiungere una pagina "Politique de confidentialité" (GDPR) collegata al checkbox del form.
    Il sito non usa cookie né servizi terzi (font e librerie sono self-hosted).
-7. **Foto dei cantieri**: appena disponibili, aggiungere una sezione "Réalisations" (prima/dopo) — è il contenuto
+7. **Configuratore infissi OneSpec** (sezione `#menuiserie`, ID in `src/js/config.js`):
+   - il widget appare solo sui domini elencati in *Siti autorizzati* del pannello OneSpec
+     (oggi: `losenila-building-web.vercel.app`). Aggiungere il dominio definitivo prima di collegarlo;
+   - correggere nel pannello OneSpec i contenuti non adatti al Belgio: IVA 22% (in Belgio è 21%,
+     o 6% per la ristrutturazione di abitazioni con più di 10 anni), norma di posa italiana UNI 11673,
+     nomi dei materiali in italiano ("Legno", "Alluminio"), listino prezzi;
+   - è un servizio di terze parti (iframe): citarlo nella privacy policy.
+8. **Foto dei cantieri**: appena disponibili, aggiungere una sezione "Réalisations" (prima/dopo) — è il contenuto
    che converte di più nel settore edilizio.
 
 ## Struttura

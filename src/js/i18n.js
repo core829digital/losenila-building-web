@@ -24,7 +24,7 @@ const fr = {
   'form.ok': 'Merci ! Votre demande a bien été envoyée. Nous vous recontactons très vite.',
   'form.okMail': 'Votre client e-mail s’ouvre avec la demande pré-remplie. Il ne reste qu’à l’envoyer.',
   'form.fail': 'Une erreur est survenue. Appelez-nous ou écrivez-nous directement par e-mail.',
-  'form.mailSubject': 'Demande de devis',
+  'form.mailSubject': 'Demande de devis',  'config.frameTitle': 'Configurateur de châssis Losenila Building',
 };
 
 const nl = {
@@ -171,7 +171,19 @@ const nl = {
   'footer.tagline': 'Renovatie, restauratie en afwerking — alle vakgebieden, één aanspreekpunt.',
   'footer.company': 'Bedrijf',
   'footer.follow': 'Volg ons',
-  'footer.credit': 'Design &amp; ontwikkeling: CORE829',
+  'footer.credit': 'Design &amp; ontwikkeling: CORE829',  'trade.11': 'Ramen &amp; schrijnwerk',
+  'config.eyebrow': 'Ramen &amp; schrijnwerk',
+  'config.title': 'Configureer uw ramen <em>in enkele klikken.</em>',
+  'config.lead': 'Ramen en deuren op maat: kies het model, de afmetingen en de afwerking, en verstuur uw aanvraag. We komen bij u terug met een persoonlijke offerte.',
+  'config.point1': 'Begeleide configuratie, stap voor stap',
+  'config.point2': 'Realtime voorbeeld van uw raam',
+  'config.point3': 'Gratis en vrijblijvende aanvraag',
+  'config.bar': 'Ramenconfigurator',
+  'config.live': 'Online',
+  'config.loading': 'Configurator wordt geladen…',
+  'config.blocked': 'De configurator kan hier niet worden weergegeven.',
+  'config.open': 'Openen in een nieuw tabblad',
+  'config.frameTitle': 'Ramenconfigurator Losenila Building',
 };
 
 const en = {
@@ -318,7 +330,19 @@ const en = {
   'footer.tagline': 'Renovation, restoration and finishing — every trade, one point of contact.',
   'footer.company': 'Company',
   'footer.follow': 'Follow us',
-  'footer.credit': 'Design &amp; development: CORE829',
+  'footer.credit': 'Design &amp; development: CORE829',  'trade.11': 'Windows &amp; joinery',
+  'config.eyebrow': 'Windows &amp; joinery',
+  'config.title': 'Configure your windows <em>in a few clicks.</em>',
+  'config.lead': 'Made-to-measure windows and doors: choose the model, dimensions and finishes, then send your request. We will get back to you with a tailored quote.',
+  'config.point1': 'Guided, step-by-step configuration',
+  'config.point2': 'Real-time preview of your window',
+  'config.point3': 'Free, no-obligation request',
+  'config.bar': 'Window configurator',
+  'config.live': 'Online',
+  'config.loading': 'Loading the configurator…',
+  'config.blocked': 'The configurator cannot be displayed here.',
+  'config.open': 'Open in a new tab',
+  'config.frameTitle': 'Losenila Building window configurator',
 };
 
 const dict = { fr, nl, en };
