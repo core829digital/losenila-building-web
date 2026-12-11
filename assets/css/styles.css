@@ -261,6 +261,9 @@ ul, ol { padding: 0; list-style: none; }
 .nav__sheet-links { display: grid; }
 .nav__sheet-links a { padding: 14px 12px; font-size: 1.4rem; font-weight: 600; letter-spacing: -0.03em; border-bottom: 1px solid var(--line); }
 .nav__sheet-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 4px 4px; flex-wrap: wrap; }
+/* La langue reste accessible dans la barre à toutes les tailles : pas de doublon dans le menu */
+.nav__sheet-foot .lang { display: none; }
+.nav__sheet-foot .btn { flex: 1; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; min-height: 100svh; display: flex; align-items: center; padding: 140px 0 110px; isolation: isolate; overflow-x: clip; }
@@ -612,7 +615,7 @@ ul, ol { padding: 0; list-style: none; }
 }
 .fab { opacity: 0; transform: translateY(12px) scale(0.85); pointer-events: none; transition: opacity 0.4s var(--ease-out), transform 0.5s var(--ease-out); }
 .show-fab .fab { opacity: 1; transform: none; pointer-events: auto; }
-.nav.is-open ~ .fab { opacity: 0; pointer-events: none; }
+.nav.is-open ~ .fab, .in-config .fab { opacity: 0; transform: translateY(12px) scale(0.85); pointer-events: none; }
 .fab svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
 
 /* ==========================================================================
@@ -645,7 +648,8 @@ ul, ol { padding: 0; list-style: none; }
 }
 
 @media (max-width: 760px) {
-  .nav__bar .lang { display: none; }
+  .nav__actions { gap: 8px; }
+  .nav__bar .lang__btn { height: 32px; min-width: 32px; padding: 0 6px; }
   .bento { grid-template-columns: 1fr; }
   .card--feature, .card--facade, .card--energy { grid-column: auto; }
   .card { min-height: 0; padding: 24px; }

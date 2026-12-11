@@ -59,8 +59,12 @@ function initSmoothScroll() {
       if (target === null) return;
       e.preventDefault();
       closeMenu();
-      if (lenis) lenis.scrollTo(target, { offset: target === 0 ? 0 : headerOffset(), duration: 1.4 });
-      else {
+      if (lenis) {
+        // Resynchronise Lenis sur la position réelle (un scroll natif tactile juste avant le tap
+        // peut ne pas encore être pris en compte) : sans cela la cible calculée est décalée.
+        lenis.reset();
+        lenis.scrollTo(target, { offset: target === 0 ? 0 : headerOffset(), duration: 1.4 });
+      } else {
         const y = target === 0 ? 0 : target.getBoundingClientRect().top + window.scrollY + headerOffset();
         window.scrollTo({ top: y, behavior: reduceMotion ? 'auto' : 'smooth' });
       }
@@ -472,6 +476,11 @@ function initConfigurator() {
   const setState = (state) => {
     frame.dataset.state = state; // loading | ready | blocked
   };
+
+  // Le bouton WhatsApp flottant ne doit pas masquer les champs du configurateur (mobile)
+  new IntersectionObserver(([entry]) => document.body.classList.toggle('in-config', entry.isIntersecting), {
+    rootMargin: '-20% 0px -20% 0px',
+  }).observe(frame);
 
   const mount = () => {
     const lang = getLang();
